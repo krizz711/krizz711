@@ -43,7 +43,7 @@ LIGHT = {
 }
 DARK = {  # GitHub's dark palette: card #151b23, border #3d444d, text #f0f6fc
     "card": "#151b23", "edge": "#3d444d", "ink": "#f0f6fc", "ink2": "#d1d9e0", "muted": "#9198a1", "line": "#3d444d",
-    "sub": "#9198a1", "ridge": "#8ea0bf", "ridge_ops": (.16, .24, .36), "mist": "#151b23", "sun_ring_op": ".35",
+    "sub": "#9198a1", "ridge": "#8ea0bf", "ridge_ops": (.16, .24, .36), "mist": "#151b23", "sun_ring_op": None,
     "night": True,
     "leaves": {"#1e3a8a": "#7aa2f7", "#334155": "#94a3b8", "#b45309": "#e3a15a", "#475569": "#a8b3c4",
                "#3b4a7a": "#8b9cf0", "#64748b": "#94a3b8", "#94a3b8": "#c3ccd9"},
@@ -259,8 +259,9 @@ def ink_landscape(W, H, t):
     for i, (y, w, dur) in enumerate([(250, 280, 26), (300, 360, 32), (215, 220, 22)]):
         mist.append(f'<ellipse cx="0" cy="{y}" rx="{w / 2:.0f}" ry="{12 + i * 4}" fill="{t["mist"]}" opacity=".6" filter="url(#mistblur)">'
                     f'<animate attributeName="cx" values="{520 - w / 2:.0f};{W + w / 2:.0f}" dur="{dur}s" begin="-{i * 8}s" repeatCount="indefinite"/></ellipse>')
-    sun = ('<circle cx="900" cy="86" r="34" fill="#e0e7ff"><animate attributeName="opacity" values=".55;.9;.55" dur="8s" repeatCount="indefinite"/></circle>'
-           f'<circle cx="900" cy="86" r="46" fill="none" stroke="#c7d2fe" stroke-width="1.2" opacity="{t["sun_ring_op"]}"/>')
+    sun = '<circle cx="900" cy="86" r="34" fill="#e0e7ff"><animate attributeName="opacity" values=".55;.9;.55" dur="8s" repeatCount="indefinite"/></circle>'
+    if t["sun_ring_op"]:
+        sun += f'<circle cx="900" cy="86" r="46" fill="none" stroke="#c7d2fe" stroke-width="1.2" opacity="{t["sun_ring_op"]}"/>'
     defs = ("".join(grads) + '<filter id="mistblur" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="9"/></filter>'
             f'<linearGradient id="fadeL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{t["card"]}"/><stop offset="1" stop-color="{t["card"]}" stop-opacity="0"/></linearGradient>')
     sky = ""
